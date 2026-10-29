@@ -1,8 +1,21 @@
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from './context/ThemeContext'
+import { Header } from './components/layout/Header'
+import Home from './pages/Home'
+
 export default function App() {
   return (
-    <main>
-      <h1>PDF Tools</h1>
-      <p>Client-side PDF utilities.</p>
-    </main>
+    <ThemeProvider>
+      <HashRouter>
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+            </Routes>
+          </main>
+        </div>
+      </HashRouter>
+    </ThemeProvider>
   )
 }
