@@ -11,6 +11,7 @@ import {
   PenLine,
   Crop,
   Tags,
+  PanelTop,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -95,6 +96,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Draw, type, or place signature',
     category: 'Edit',
     icon: PenLine,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'header-footer',
+    path: '/header-footer',
+    name: 'Header & Footer',
+    description: 'Add text to top and bottom',
+    category: 'Edit',
+    icon: PanelTop,
     acceptsPdf: true,
     ready: true,
   },
