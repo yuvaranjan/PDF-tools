@@ -12,6 +12,7 @@ import {
   Crop,
   Tags,
   PanelTop,
+  Scaling,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -56,6 +57,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Reorder, rotate, delete',
     category: 'Organize',
     icon: LayoutGrid,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'resize',
+    path: '/resize',
+    name: 'Resize Pages',
+    description: 'Standardize to A4 or Letter',
+    category: 'Organize',
+    icon: Scaling,
     acceptsPdf: true,
     ready: true,
   },

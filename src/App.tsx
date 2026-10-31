@@ -18,6 +18,7 @@ const SignTool = lazy(() => import('./tools/SignTool'))
 const CropTool = lazy(() => import('./tools/CropTool'))
 const MetadataTool = lazy(() => import('./tools/MetadataTool'))
 const HeaderFooterTool = lazy(() => import('./tools/HeaderFooterTool'))
+const ResizeTool = lazy(() => import('./tools/ResizeTool'))
 
 function RouteFallback() {
   return (
@@ -51,6 +52,7 @@ export default function App() {
                   <Route path="/crop" element={<CropTool />} />
                   <Route path="/metadata" element={<MetadataTool />} />
                   <Route path="/header-footer" element={<HeaderFooterTool />} />
+                  <Route path="/resize" element={<ResizeTool />} />
                 </Routes>
               </Suspense>
             </main>
