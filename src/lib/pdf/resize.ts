@@ -30,8 +30,11 @@ export async function resizePdfPages(
     const { width: srcW, height: srcH } = srcPage.getSize()
     const embedded = await out.embedPage(srcPage)
 
-    const targetW = options.orientation === 'landscape' ? baseH : baseW
-    const targetH = options.orientation === 'landscape' ? baseW : baseH
+    const useLandscape =
+      options.orientation === 'landscape' ||
+      (options.orientation === 'auto' && srcW > srcH)
+    const targetW = useLandscape ? baseH : baseW
+    const targetH = useLandscape ? baseW : baseH
 
     const page = out.addPage([targetW, targetH])
     const availW = Math.max(20, targetW - options.marginPt * 2)

@@ -14,9 +14,9 @@ export interface HeaderFooterOptions {
 
 function resolveTokens(template: string, page: number, total: number, dateStr: string): string {
   return template
-    .replace('{page}', String(page))
-    .replace('{total}', String(total))
-    .replace('{date}', dateStr)
+    .replace(/\{page\}/gi, String(page))
+    .replace(/\{total\}/gi, String(total))
+    .replace(/\{date\}/gi, dateStr)
 }
 
 export async function applyHeaderFooter(
