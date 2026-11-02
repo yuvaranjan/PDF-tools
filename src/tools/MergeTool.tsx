@@ -154,7 +154,7 @@ export default function MergeTool() {
                   type="button"
                   onClick={() => moveItem(idx, -1)}
                   disabled={idx === 0}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                   aria-label="Move up"
                 >
                   <ArrowUp className="h-4 w-4" />
@@ -163,7 +163,7 @@ export default function MergeTool() {
                   type="button"
                   onClick={() => moveItem(idx, 1)}
                   disabled={idx === items.length - 1}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                   aria-label="Move down"
                 >
                   <ArrowDown className="h-4 w-4" />
@@ -171,7 +171,7 @@ export default function MergeTool() {
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-red-50 hover:text-red-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-zinc-200 text-zinc-600 hover:bg-red-50 hover:text-red-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                   aria-label="Remove file"
                 >
                   <Trash2 className="h-4 w-4" />
