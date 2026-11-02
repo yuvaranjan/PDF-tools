@@ -39,7 +39,7 @@ export async function renderPageToCanvas(
   if (!ctx) throw new Error('Canvas 2D context unavailable')
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  await page.render({ canvasContext: ctx, viewport }).promise
+  await page.render({ canvasContext: ctx, canvas, viewport }).promise
 
   return { width: viewport.width, height: viewport.height }
 }

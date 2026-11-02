@@ -36,7 +36,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Organize',
     icon: Combine,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'split',
