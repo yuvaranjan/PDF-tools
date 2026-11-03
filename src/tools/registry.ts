@@ -13,6 +13,7 @@ import {
   Tags,
   PanelTop,
   Scaling,
+  Grid2x2,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -67,6 +68,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Standardize to A4 or Letter',
     category: 'Organize',
     icon: Scaling,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'n-up',
+    path: '/n-up',
+    name: 'N-Up Sheet',
+    description: '2, 4, or 6 pages per sheet',
+    category: 'Organize',
+    icon: Grid2x2,
     acceptsPdf: true,
     ready: true,
   },
