@@ -17,6 +17,7 @@ export default function NUpTool() {
   const [pagesPerSheet, setPagesPerSheet] = useState<NUpCount>(2)
   const [sheetSize, setSheetSize] = useState<SheetSize>('a4')
   const [marginPt, setMarginPt] = useState(18)
+  const [drawBorder, setDrawBorder] = useState(false)
   const [processing, setProcessing] = useState(false)
   const [result, setResult] = useState<Blob | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -54,6 +55,7 @@ export default function NUpTool() {
         sheetSize,
         marginPt,
         gapPt: 10,
+        drawBorder,
       })
       setResult(blob)
     } catch (err) {
@@ -111,6 +113,16 @@ export default function NUpTool() {
             value={marginPt}
             onChange={(e) => setMarginPt(Number(e.target.value))}
           />
+
+          <label className="flex cursor-pointer items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
+            <input
+              type="checkbox"
+              checked={drawBorder}
+              onChange={(e) => setDrawBorder(e.target.checked)}
+              className="h-4 w-4 rounded border-zinc-300 dark:border-zinc-700"
+            />
+            <span>Draw cell borders</span>
+          </label>
         </div>
       }
     >

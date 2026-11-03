@@ -1,4 +1,4 @@
-import { PDFDocument, PageSizes } from 'pdf-lib'
+import { PDFDocument, PageSizes, rgb } from 'pdf-lib'
 import { loadPdfLibDoc, pdfBytesToBlob, yieldToMain } from './common'
 
 export type NUpCount = 2 | 4 | 6
@@ -9,6 +9,7 @@ export interface NUpOptions {
   sheetSize: SheetSize
   marginPt: number
   gapPt: number
+  drawBorder?: boolean
 }
 
 function getGrid(count: NUpCount): { cols: number; rows: number; landscape: boolean } {
@@ -54,6 +55,17 @@ export async function createNUpPdf(file: File, options: NUpOptions): Promise<Blo
         width: drawW,
         height: drawH,
       })
+
+      if (options.drawBorder) {
+        sheet.drawRectangle({
+          x: cellX,
+          y: cellY,
+          width: cellW,
+          height: cellH,
+          borderColor: rgb(0.75, 0.75, 0.75),
+          borderWidth: 0.5,
+        })
+      }
     }
     await yieldToMain()
   }
