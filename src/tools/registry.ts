@@ -14,6 +14,7 @@ import {
   PanelTop,
   Scaling,
   Grid2x2,
+  ArrowUpDown,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -78,6 +79,16 @@ export const TOOLS: ToolDefinition[] = [
     description: '2, 4, or 6 pages per sheet',
     category: 'Organize',
     icon: Grid2x2,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'reverse-interleave',
+    path: '/reverse-interleave',
+    name: 'Reverse & Interleave',
+    description: 'Reverse order or mix odd/even',
+    category: 'Organize',
+    icon: ArrowUpDown,
     acceptsPdf: true,
     ready: true,
   },

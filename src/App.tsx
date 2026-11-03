@@ -20,6 +20,7 @@ const MetadataTool = lazy(() => import('./tools/MetadataTool'))
 const HeaderFooterTool = lazy(() => import('./tools/HeaderFooterTool'))
 const ResizeTool = lazy(() => import('./tools/ResizeTool'))
 const NUpTool = lazy(() => import('./tools/NUpTool'))
+const ReverseInterleaveTool = lazy(() => import('./tools/ReverseInterleaveTool'))
 
 function RouteFallback() {
   return (
@@ -55,6 +56,7 @@ export default function App() {
                   <Route path="/header-footer" element={<HeaderFooterTool />} />
                   <Route path="/resize" element={<ResizeTool />} />
                   <Route path="/n-up" element={<NUpTool />} />
+                  <Route path="/reverse-interleave" element={<ReverseInterleaveTool />} />
                 </Routes>
               </Suspense>
             </main>
