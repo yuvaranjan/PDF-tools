@@ -46,7 +46,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Organize',
     icon: Scissors,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'organize',

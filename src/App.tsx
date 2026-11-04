@@ -5,6 +5,7 @@ import { Header } from './components/layout/Header'
 import Home from './pages/Home'
 
 const MergeTool = lazy(() => import('./tools/MergeTool'))
+const SplitTool = lazy(() => import('./tools/SplitTool'))
 
 function RouteFallback() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/merge" element={<MergeTool />} />
+                <Route path="/split" element={<SplitTool />} />
               </Routes>
             </Suspense>
           </main>
