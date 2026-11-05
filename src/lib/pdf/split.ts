@@ -4,27 +4,38 @@ import { loadPdfLibDoc, pdfBytesToBlob, yieldToMain } from './common'
 import { stripExtension } from '../../utils/format'
 
 export function parsePageRanges(input: string, maxPages: number): number[] {
+  const seen = new Set<number>()
   const result: number[] = []
   const parts = input.split(',')
+
+  const addPage = (p: number) => {
+    if (p >= 1 && p <= maxPages && !seen.has(p)) {
+      seen.add(p)
+      result.push(p)
+    }
+  }
+
   for (const part of parts) {
     const trimmed = part.trim()
     if (!trimmed) continue
     if (trimmed.includes('-')) {
-      const [startStr, endStr] = trimmed.split('-')
-      const start = parseInt(startStr, 10)
-      const end = parseInt(endStr, 10)
-      if (!Number.isNaN(start) && !Number.isNaN(end)) {
-        for (let p = start; p <= end; p++) {
-          if (p >= 1 && p <= maxPages) result.push(p)
+      const [rawStart, rawEnd] = trimmed.split('-').map((s) => s.trim())
+      const startNum = parseInt(rawStart, 10)
+      const endNum = parseInt(rawEnd, 10)
+      if (!Number.isNaN(startNum) && !Number.isNaN(endNum)) {
+        const clampedStart = Math.max(1, Math.min(maxPages, startNum))
+        const clampedEnd = Math.max(1, Math.min(maxPages, endNum))
+        const step = clampedStart <= clampedEnd ? 1 : -1
+        for (let p = clampedStart; step > 0 ? p <= clampedEnd : p >= clampedEnd; p += step) {
+          addPage(p)
         }
       }
     } else {
       const page = parseInt(trimmed, 10)
-      if (!Number.isNaN(page) && page >= 1 && page <= maxPages) {
-        result.push(page)
-      }
+      if (!Number.isNaN(page)) addPage(page)
     }
   }
+
   return result
 }
 

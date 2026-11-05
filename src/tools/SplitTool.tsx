@@ -173,6 +173,11 @@ export default function SplitTool() {
               placeholder="e.g. 1-3, 5, 8-10"
               value={rangeText}
               onChange={(e) => setRangeText(e.target.value)}
+              hint={
+                pdfDoc
+                  ? `${parsePageRanges(rangeText, pdfDoc.numPages).length} of ${pdfDoc.numPages} pages matched`
+                  : undefined
+              }
             />
           )}
 
