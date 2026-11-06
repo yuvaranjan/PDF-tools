@@ -15,7 +15,7 @@ import { stripExtension } from '../utils/format'
 export default function BlankPagesTool() {
   const [file, setFile] = useState<File | null>(null)
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null)
-  const [sensitivity, setSensitivity] = useState(0.5) // % non-white threshold
+  const [sensitivity, setSensitivity] = useState(0.4) // % non-white threshold
   const [flagged, setFlagged] = useState<Set<number>>(new Set())
   const [scanning, setScanning] = useState(false)
   const [processing, setProcessing] = useState(false)
@@ -128,6 +128,25 @@ export default function BlankPagesTool() {
           >
             Re-scan pages
           </Button>
+          {!scanning && pdfDoc && (
+            <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+              <span>
+                <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                  {flagged.size}
+                </span>{' '}
+                of {pdfDoc.numPages} flagged
+              </span>
+              {flagged.size > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFlagged(new Set())}
+                  className="underline hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          )}
           {scanning && (
             <ProgressBar
               value={progress.current}
