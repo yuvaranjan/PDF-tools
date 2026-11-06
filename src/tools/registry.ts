@@ -15,6 +15,7 @@ import {
   Scaling,
   Grid2x2,
   ArrowUpDown,
+  Contrast,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -189,6 +190,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Reduce PDF file size',
     category: 'Optimize',
     icon: Minimize2,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'grayscale',
+    path: '/grayscale',
+    name: 'Grayscale / B&W',
+    description: 'Convert to grayscale or B&W',
+    category: 'Optimize',
+    icon: Contrast,
     acceptsPdf: true,
     ready: true,
   },
