@@ -22,6 +22,7 @@ const ResizeTool = lazy(() => import('./tools/ResizeTool'))
 const NUpTool = lazy(() => import('./tools/NUpTool'))
 const ReverseInterleaveTool = lazy(() => import('./tools/ReverseInterleaveTool'))
 const GrayscaleTool = lazy(() => import('./tools/GrayscaleTool'))
+const BlankPagesTool = lazy(() => import('./tools/BlankPagesTool'))
 
 function RouteFallback() {
   return (
@@ -59,6 +60,7 @@ export default function App() {
                   <Route path="/n-up" element={<NUpTool />} />
                   <Route path="/reverse-interleave" element={<ReverseInterleaveTool />} />
                   <Route path="/grayscale" element={<GrayscaleTool />} />
+                  <Route path="/blank-pages" element={<BlankPagesTool />} />
                 </Routes>
               </Suspense>
             </main>

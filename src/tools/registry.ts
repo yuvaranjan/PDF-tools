@@ -16,6 +16,7 @@ import {
   Grid2x2,
   ArrowUpDown,
   Contrast,
+  FileX2,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -90,6 +91,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Reverse order or mix odd/even',
     category: 'Organize',
     icon: ArrowUpDown,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'blank-pages',
+    path: '/blank-pages',
+    name: 'Blank Page Remover',
+    description: 'Detect and drop empty pages',
+    category: 'Organize',
+    icon: FileX2,
     acceptsPdf: true,
     ready: true,
   },
