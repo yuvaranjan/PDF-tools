@@ -56,7 +56,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Organize',
     icon: LayoutGrid,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'images-to-pdf',
