@@ -45,12 +45,12 @@ export function PageGrid({
               <span className="font-mono">{item.rotation}°</span>
             )}
           </div>
-          <div className="mt-2 grid grid-cols-5 gap-1">
+          <div className="mt-2 grid grid-cols-5 gap-1.5">
             <button
               type="button"
               onClick={() => onMove(idx, -1)}
               disabled={idx === 0}
-              className="inline-flex h-8 items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex min-h-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               aria-label="Move earlier"
               title="Move earlier"
             >
@@ -60,7 +60,7 @@ export function PageGrid({
               type="button"
               onClick={() => onMove(idx, 1)}
               disabled={idx === items.length - 1}
-              className="inline-flex h-8 items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex min-h-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               aria-label="Move later"
               title="Move later"
             >
@@ -69,7 +69,7 @@ export function PageGrid({
             <button
               type="button"
               onClick={() => onRotate(item.id)}
-              className="inline-flex h-8 items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex min-h-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               aria-label="Rotate 90 degrees"
               title="Rotate 90°"
             >
@@ -78,7 +78,7 @@ export function PageGrid({
             <button
               type="button"
               onClick={() => onDuplicate(idx)}
-              className="inline-flex h-8 items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex min-h-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               aria-label="Duplicate page"
               title="Duplicate"
             >
@@ -88,7 +88,7 @@ export function PageGrid({
               type="button"
               onClick={() => onDelete(item.id)}
               disabled={items.length <= 1}
-              className="inline-flex h-8 items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+              className="inline-flex min-h-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-600 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
               aria-label="Delete page"
               title="Delete"
             >
