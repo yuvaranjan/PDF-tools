@@ -17,6 +17,7 @@ import {
   ArrowUpDown,
   Contrast,
   FileX2,
+  ClipboardEdit,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -131,6 +132,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Copy or save text as TXT',
     category: 'Convert',
     icon: FileText,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'forms',
+    path: '/forms',
+    name: 'Fill & Flatten Forms',
+    description: 'Fill PDF form fields',
+    category: 'Edit',
+    icon: ClipboardEdit,
     acceptsPdf: true,
     ready: true,
   },
