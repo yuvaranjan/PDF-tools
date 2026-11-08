@@ -85,9 +85,11 @@ export async function applyPdfFormValues(
       (field instanceof PDFDropdown || field instanceof PDFOptionList) &&
       typeof val === 'string'
     ) {
-      if (val) field.select(val)
+      if (val && field.getOptions().includes(val)) field.select(val)
+      else if (!val) field.clear()
     } else if (field instanceof PDFRadioGroup && typeof val === 'string') {
-      if (val) field.select(val)
+      if (val && field.getOptions().includes(val)) field.select(val)
+      else if (!val) field.clear()
     }
   }
 
