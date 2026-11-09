@@ -66,7 +66,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Convert',
     icon: ImagePlus,
     acceptsPdf: false,
-    ready: false,
+    ready: true,
   },
   {
     id: 'pdf-to-images',
