@@ -24,6 +24,7 @@ const ReverseInterleaveTool = lazy(() => import('./tools/ReverseInterleaveTool')
 const GrayscaleTool = lazy(() => import('./tools/GrayscaleTool'))
 const BlankPagesTool = lazy(() => import('./tools/BlankPagesTool'))
 const FormFillTool = lazy(() => import('./tools/FormFillTool'))
+const AnnotateRedactTool = lazy(() => import('./tools/AnnotateRedactTool'))
 
 function RouteFallback() {
   return (
@@ -63,6 +64,7 @@ export default function App() {
                   <Route path="/grayscale" element={<GrayscaleTool />} />
                   <Route path="/blank-pages" element={<BlankPagesTool />} />
                   <Route path="/forms" element={<FormFillTool />} />
+                  <Route path="/annotate" element={<AnnotateRedactTool />} />
                 </Routes>
               </Suspense>
             </main>

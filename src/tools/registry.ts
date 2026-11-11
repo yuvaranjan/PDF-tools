@@ -18,6 +18,7 @@ import {
   Contrast,
   FileX2,
   ClipboardEdit,
+  Highlighter,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -142,6 +143,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Fill PDF form fields',
     category: 'Edit',
     icon: ClipboardEdit,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'annotate',
+    path: '/annotate',
+    name: 'Annotate & Redact',
+    description: 'Add notes, highlights, or redact',
+    category: 'Edit',
+    icon: Highlighter,
     acceptsPdf: true,
     ready: true,
   },
