@@ -76,7 +76,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Convert',
     icon: Images,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'extract-text',
