@@ -20,6 +20,7 @@ import {
   ClipboardEdit,
   Highlighter,
   Info,
+  ImageDown,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -124,6 +125,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Export pages as PNG or JPG',
     category: 'Convert',
     icon: Images,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'extract-images',
+    path: '/extract-images',
+    name: 'Extract Images',
+    description: 'Pull embedded images as PNG',
+    category: 'Convert',
+    icon: ImageDown,
     acceptsPdf: true,
     ready: true,
   },

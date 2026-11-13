@@ -26,6 +26,7 @@ const BlankPagesTool = lazy(() => import('./tools/BlankPagesTool'))
 const FormFillTool = lazy(() => import('./tools/FormFillTool'))
 const AnnotateRedactTool = lazy(() => import('./tools/AnnotateRedactTool'))
 const InspectTool = lazy(() => import('./tools/InspectTool'))
+const ExtractImagesTool = lazy(() => import('./tools/ExtractImagesTool'))
 
 function RouteFallback() {
   return (
@@ -67,6 +68,7 @@ export default function App() {
                   <Route path="/forms" element={<FormFillTool />} />
                   <Route path="/annotate" element={<AnnotateRedactTool />} />
                   <Route path="/inspect" element={<InspectTool />} />
+                  <Route path="/extract-images" element={<ExtractImagesTool />} />
                 </Routes>
               </Suspense>
             </main>
