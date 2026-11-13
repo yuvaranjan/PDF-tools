@@ -19,10 +19,11 @@ import {
   FileX2,
   ClipboardEdit,
   Highlighter,
+  Info,
   type LucideIcon,
 } from 'lucide-react'
 
-export type ToolCategory = 'Organize' | 'Convert' | 'Edit' | 'Optimize'
+export type ToolCategory = 'Organize' | 'Convert' | 'Edit' | 'Optimize' | 'Utilities'
 
 export interface ToolDefinition {
   id: string
@@ -236,6 +237,22 @@ export const TOOLS: ToolDefinition[] = [
     acceptsPdf: true,
     ready: true,
   },
+  {
+    id: 'inspect',
+    path: '/inspect',
+    name: 'Inspect PDF',
+    description: 'Page sizes, rotation & info',
+    category: 'Utilities',
+    icon: Info,
+    acceptsPdf: true,
+    ready: true,
+  },
 ]
 
-export const TOOL_CATEGORIES: ToolCategory[] = ['Organize', 'Convert', 'Edit', 'Optimize']
+export const TOOL_CATEGORIES: ToolCategory[] = [
+  'Organize',
+  'Convert',
+  'Edit',
+  'Optimize',
+  'Utilities',
+]
