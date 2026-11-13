@@ -22,7 +22,7 @@ interface PdfJsImageObj {
 }
 
 async function imageObjToPngBlob(img: PdfJsImageObj): Promise<Blob | null> {
-  if (!img || !img.width || !img.height) return null
+  if (!img || img.width < 8 || img.height < 8) return null
   const canvas = document.createElement('canvas')
   canvas.width = img.width
   canvas.height = img.height
