@@ -9,6 +9,7 @@ const SplitTool = lazy(() => import('./tools/SplitTool'))
 const OrganizeTool = lazy(() => import('./tools/OrganizeTool'))
 const ImagesToPdfTool = lazy(() => import('./tools/ImagesToPdfTool'))
 const PdfToImagesTool = lazy(() => import('./tools/PdfToImagesTool'))
+const ExtractTextTool = lazy(() => import('./tools/ExtractTextTool'))
 
 function RouteFallback() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
                 <Route path="/organize" element={<OrganizeTool />} />
                 <Route path="/images-to-pdf" element={<ImagesToPdfTool />} />
                 <Route path="/pdf-to-images" element={<PdfToImagesTool />} />
+                <Route path="/extract-text" element={<ExtractTextTool />} />
               </Routes>
             </Suspense>
           </main>

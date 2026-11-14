@@ -86,7 +86,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Convert',
     icon: FileText,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'sign',
