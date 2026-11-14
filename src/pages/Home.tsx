@@ -34,7 +34,7 @@ export default function Home() {
                       <Link
                         key={tool.id}
                         to={tool.path}
-                        className="group flex flex-col gap-2 rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600"
+                        className="group flex flex-col gap-2 rounded-lg border border-zinc-200/90 bg-white p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-900/70 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
                       >
                         <Icon className="h-5 w-5 text-zinc-700 dark:text-zinc-300" />
                         <div>

@@ -57,7 +57,7 @@ export function ToolShell({
 
         {hasFile && (options || onAction) && (
           <aside className="hidden lg:block">
-            <div className="sticky top-20 space-y-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="sticky top-20 space-y-4 rounded-lg border border-zinc-200/90 bg-white p-4 dark:border-zinc-800/80 dark:bg-zinc-900/80">
               {options}
               {onAction && actionLabel && (
                 <Button
