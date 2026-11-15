@@ -21,6 +21,7 @@ import {
   Highlighter,
   Info,
   ImageDown,
+  Bookmark,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -215,6 +216,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Trim page margins',
     category: 'Edit',
     icon: Crop,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'bookmarks',
+    path: '/bookmarks',
+    name: 'Bookmarks',
+    description: 'Edit PDF outline / TOC',
+    category: 'Edit',
+    icon: Bookmark,
     acceptsPdf: true,
     ready: true,
   },
