@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { ToolShell } from '../components/layout/ToolShell'
 import { FileDropzone } from '../components/pdf/FileDropzone'
 import { Button } from '../components/ui/Button'
@@ -56,6 +56,16 @@ export default function BookmarksTool() {
 
   const removeEntry = (id: string) => {
     setBookmarks((prev) => prev.filter((b) => b.id !== id))
+  }
+
+  const moveEntry = (index: number, delta: -1 | 1) => {
+    const target = index + delta
+    if (target < 0 || target >= bookmarks.length) return
+    setBookmarks((prev) => {
+      const copy = [...prev]
+      ;[copy[index], copy[target]] = [copy[target], copy[index]]
+      return copy
+    })
   }
 
   const handleSave = async () => {
@@ -129,7 +139,7 @@ export default function BookmarksTool() {
         </div>
       ) : (
         <div className="space-y-2">
-          {bookmarks.map((bm) => (
+          {bookmarks.map((bm, idx) => (
             <div
               key={bm.id}
               className="flex flex-wrap items-center gap-2 rounded-lg border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900"
@@ -148,13 +158,31 @@ export default function BookmarksTool() {
                   min={1}
                   max={numPages}
                   value={bm.pageNumber}
-                  onChange={(e) =>
-                    updateEntry(bm.id, {
-                      pageNumber: Number(e.target.value) || 1,
-                    })
-                  }
+                  onChange={(e) => {
+                    const raw = Number(e.target.value) || 1
+                    const clamped = Math.max(1, Math.min(numPages, raw))
+                    updateEntry(bm.id, { pageNumber: clamped })
+                  }}
                   className="min-h-[40px] w-16 rounded border border-zinc-300 bg-white px-2 font-mono text-sm focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
                 />
+                <button
+                  type="button"
+                  onClick={() => moveEntry(idx, -1)}
+                  disabled={idx === 0}
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                  aria-label="Move bookmark up"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => moveEntry(idx, 1)}
+                  disabled={idx === bookmarks.length - 1}
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded border border-zinc-200 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                  aria-label="Move bookmark down"
+                >
+                  <ArrowDown className="h-4 w-4" />
+                </button>
                 <button
                   type="button"
                   onClick={() => removeEntry(bm.id)}
