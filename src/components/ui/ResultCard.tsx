@@ -29,8 +29,19 @@ export function ResultCard({
           <div>
             <h2 className="text-sm font-semibold">Ready</h2>
             <p className="mt-0.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
-              {originalSize !== undefined
-                ? `${formatBytes(originalSize)} → ${formatBytes(blob.size)}`
+              {originalSize !== undefined && originalSize > 0
+                ? (() => {
+                    const diffPct = Math.round(
+                      ((originalSize - blob.size) / originalSize) * 100,
+                    )
+                    const deltaLabel =
+                      diffPct > 0
+                        ? ` (${diffPct}% smaller)`
+                        : diffPct < 0
+                          ? ` (${Math.abs(diffPct)}% larger)`
+                          : ' (same size)'
+                    return `${formatBytes(originalSize)} → ${formatBytes(blob.size)}${deltaLabel}`
+                  })()
                 : formatBytes(blob.size)}
             </p>
             {note && (

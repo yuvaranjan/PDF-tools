@@ -124,6 +124,11 @@ export default function CompressTool() {
           blob={result}
           defaultFilename={`${stripExtension(file.name)}_compressed.pdf`}
           originalSize={file.size}
+          note={
+            result.size >= file.size
+              ? 'This PDF is already well-compressed. Try a stronger preset if it contains scanned images.'
+              : undefined
+          }
           onReset={reset}
         />
       ) : !file ? (
