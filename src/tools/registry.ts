@@ -146,7 +146,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Optimize',
     icon: Minimize2,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
 ]
 
