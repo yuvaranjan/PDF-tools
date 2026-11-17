@@ -22,6 +22,7 @@ import {
   Info,
   ImageDown,
   Bookmark,
+  GitCompare,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -266,6 +267,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Page sizes, rotation & info',
     category: 'Utilities',
     icon: Info,
+    acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'compare',
+    path: '/compare',
+    name: 'Compare PDFs',
+    description: 'Visual and text diff',
+    category: 'Utilities',
+    icon: GitCompare,
     acceptsPdf: true,
     ready: true,
   },
