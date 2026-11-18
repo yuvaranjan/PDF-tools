@@ -106,7 +106,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Edit',
     icon: Hash,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'watermark',
