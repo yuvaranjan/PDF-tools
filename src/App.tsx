@@ -12,6 +12,7 @@ const PdfToImagesTool = lazy(() => import('./tools/PdfToImagesTool'))
 const ExtractTextTool = lazy(() => import('./tools/ExtractTextTool'))
 const CompressTool = lazy(() => import('./tools/CompressTool'))
 const PageNumbersTool = lazy(() => import('./tools/PageNumbersTool'))
+const WatermarkTool = lazy(() => import('./tools/WatermarkTool'))
 
 function RouteFallback() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
                 <Route path="/extract-text" element={<ExtractTextTool />} />
                 <Route path="/compress" element={<CompressTool />} />
                 <Route path="/page-numbers" element={<PageNumbersTool />} />
+                <Route path="/watermark" element={<WatermarkTool />} />
               </Routes>
             </Suspense>
           </main>
