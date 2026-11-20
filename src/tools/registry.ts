@@ -24,6 +24,7 @@ import {
   Bookmark,
   GitCompare,
   Camera,
+  FilePlus2,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -128,6 +129,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Convert JPG or PNG to PDF',
     category: 'Convert',
     icon: ImagePlus,
+    acceptsPdf: false,
+    ready: true,
+  },
+  {
+    id: 'text-to-pdf',
+    path: '/text-to-pdf',
+    name: 'Markdown / Text to PDF',
+    description: 'Format notes or .md into PDF',
+    category: 'Convert',
+    icon: FilePlus2,
     acceptsPdf: false,
     ready: true,
   },
