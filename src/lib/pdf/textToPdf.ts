@@ -7,6 +7,22 @@ export interface TextToPdfOptions {
   marginPt: number
 }
 
+function splitLongToken(token: string, font: PDFFont, size: number, maxWidth: number): string[] {
+  const parts: string[] = []
+  let chunk = ''
+  for (const ch of token) {
+    const next = chunk + ch
+    if (font.widthOfTextAtSize(next, size) <= maxWidth) {
+      chunk = next
+    } else {
+      if (chunk) parts.push(chunk)
+      chunk = ch
+    }
+  }
+  if (chunk) parts.push(chunk)
+  return parts
+}
+
 function wrapLine(text: string, font: PDFFont, size: number, maxWidth: number): string[] {
   if (!text) return ['']
   const words = text.split(/\s+/)
@@ -19,7 +35,13 @@ function wrapLine(text: string, font: PDFFont, size: number, maxWidth: number): 
       current = candidate
     } else {
       if (current) lines.push(current)
-      current = word
+      if (font.widthOfTextAtSize(word, size) > maxWidth) {
+        const chunks = splitLongToken(word, font, size, maxWidth)
+        lines.push(...chunks.slice(0, -1))
+        current = chunks[chunks.length - 1] ?? ''
+      } else {
+        current = word
+      }
     }
   }
   if (current) lines.push(current)
