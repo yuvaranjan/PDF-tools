@@ -23,6 +23,7 @@ import {
   ImageDown,
   Bookmark,
   GitCompare,
+  Camera,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -108,6 +109,16 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Organize',
     icon: FileX2,
     acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'scan-to-pdf',
+    path: '/scan-to-pdf',
+    name: 'Camera Scan to PDF',
+    description: 'Capture & enhance document scans',
+    category: 'Convert',
+    icon: Camera,
+    acceptsPdf: false,
     ready: true,
   },
   {
