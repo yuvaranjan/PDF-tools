@@ -72,19 +72,35 @@ export default function SignTool() {
     }
   }
 
+  useEffect(() => {
+    if (sigMode !== 'draw' || !padRef.current) return
+    const canvas = padRef.current
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const cssW = 280
+    const cssH = 110
+    canvas.width = cssW * dpr
+    canvas.height = cssH * dpr
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+  }, [sigMode, file])
+
   const getPadPoint = (e: PointerEvent<HTMLCanvasElement>) => {
     const canvas = padRef.current
     if (!canvas) return { x: 0, y: 0 }
     const rect = canvas.getBoundingClientRect()
     return {
-      x: ((e.clientX - rect.left) / rect.width) * canvas.width,
-      y: ((e.clientY - rect.top) / rect.height) * canvas.height,
+      x: ((e.clientX - rect.left) / rect.width) * 280,
+      y: ((e.clientY - rect.top) / rect.height) * 110,
     }
   }
 
   const onPadDown = (e: PointerEvent<HTMLCanvasElement>) => {
-    const ctx = padRef.current?.getContext('2d')
-    if (!ctx) return
+    const canvas = padRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    canvas.setPointerCapture(e.pointerId)
     drawingRef.current = true
     const pt = getPadPoint(e)
     ctx.strokeStyle = '#111827'
@@ -210,8 +226,9 @@ export default function SignTool() {
                 onPointerDown={onPadDown}
                 onPointerMove={onPadMove}
                 onPointerUp={onPadUp}
+                onPointerCancel={onPadUp}
                 onPointerLeave={onPadUp}
-                className="w-full cursor-crosshair rounded-md border border-zinc-300 bg-white dark:border-zinc-700"
+                className="w-full touch-none cursor-crosshair rounded-md border border-zinc-300 bg-white dark:border-zinc-700"
               />
               <Button variant="ghost" size="sm" onClick={clearPad}>
                 Clear pad
