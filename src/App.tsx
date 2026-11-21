@@ -13,6 +13,7 @@ const ExtractTextTool = lazy(() => import('./tools/ExtractTextTool'))
 const CompressTool = lazy(() => import('./tools/CompressTool'))
 const PageNumbersTool = lazy(() => import('./tools/PageNumbersTool'))
 const WatermarkTool = lazy(() => import('./tools/WatermarkTool'))
+const SignTool = lazy(() => import('./tools/SignTool'))
 
 function RouteFallback() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
                 <Route path="/compress" element={<CompressTool />} />
                 <Route path="/page-numbers" element={<PageNumbersTool />} />
                 <Route path="/watermark" element={<WatermarkTool />} />
+                <Route path="/sign" element={<SignTool />} />
               </Routes>
             </Suspense>
           </main>

@@ -96,7 +96,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Edit',
     icon: PenLine,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'page-numbers',
