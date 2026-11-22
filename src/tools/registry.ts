@@ -126,7 +126,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Edit',
     icon: Crop,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'metadata',
