@@ -7,7 +7,7 @@ import { Input } from '../components/ui/Input'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { ResultCard } from '../components/ui/ResultCard'
 import { Select } from '../components/ui/Select'
-import { runBatchProcess, type BatchOperation } from '../lib/pdf/batch'
+import { runBatchProcess, type BatchOperation, type BatchResult } from '../lib/pdf/batch'
 import type { CompressPreset } from '../lib/pdf/compress'
 import { formatBytes } from '../utils/format'
 
@@ -18,7 +18,7 @@ export default function BatchTool() {
   const [watermarkText, setWatermarkText] = useState('CONFIDENTIAL')
   const [processing, setProcessing] = useState(false)
   const [progress, setProgress] = useState({ current: 0, total: 0 })
-  const [result, setResult] = useState<Blob | null>(null)
+  const [result, setResult] = useState<BatchResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const addRef = useRef<HTMLInputElement>(null)
 
@@ -136,9 +136,14 @@ export default function BatchTool() {
     >
       {result ? (
         <ResultCard
-          blob={result}
+          blob={result.blob}
           defaultFilename={`batch_${operation}.zip`}
           originalSize={totalSize}
+          note={
+            result.skipped.length > 0
+              ? `Processed ${result.processedCount} files. Skipped ${result.skipped.length}: ${result.skipped.map((s) => s.name).join(', ')}`
+              : `Processed ${result.processedCount} files.`
+          }
           onReset={reset}
         />
       ) : files.length === 0 ? (
