@@ -25,6 +25,7 @@ import {
   GitCompare,
   Camera,
   FilePlus2,
+  Layers,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -300,6 +301,16 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Utilities',
     icon: GitCompare,
     acceptsPdf: true,
+    ready: true,
+  },
+  {
+    id: 'batch',
+    path: '/batch',
+    name: 'Batch Mode',
+    description: 'Process multiple PDFs to ZIP',
+    category: 'Utilities',
+    icon: Layers,
+    acceptsPdf: false,
     ready: true,
   },
 ]

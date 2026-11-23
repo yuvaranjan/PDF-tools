@@ -31,6 +31,7 @@ const BookmarksTool = lazy(() => import('./tools/BookmarksTool'))
 const CompareTool = lazy(() => import('./tools/CompareTool'))
 const ScanToPdfTool = lazy(() => import('./tools/ScanToPdfTool'))
 const TextToPdfTool = lazy(() => import('./tools/TextToPdfTool'))
+const BatchTool = lazy(() => import('./tools/BatchTool'))
 
 function RouteFallback() {
   return (
@@ -77,6 +78,7 @@ export default function App() {
                   <Route path="/compare" element={<CompareTool />} />
                   <Route path="/scan-to-pdf" element={<ScanToPdfTool />} />
                   <Route path="/text-to-pdf" element={<TextToPdfTool />} />
+                  <Route path="/batch" element={<BatchTool />} />
                 </Routes>
               </Suspense>
             </main>
