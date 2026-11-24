@@ -15,6 +15,7 @@ const PageNumbersTool = lazy(() => import('./tools/PageNumbersTool'))
 const WatermarkTool = lazy(() => import('./tools/WatermarkTool'))
 const SignTool = lazy(() => import('./tools/SignTool'))
 const CropTool = lazy(() => import('./tools/CropTool'))
+const MetadataTool = lazy(() => import('./tools/MetadataTool'))
 
 function RouteFallback() {
   return (
@@ -45,6 +46,7 @@ export default function App() {
                 <Route path="/watermark" element={<WatermarkTool />} />
                 <Route path="/sign" element={<SignTool />} />
                 <Route path="/crop" element={<CropTool />} />
+                <Route path="/metadata" element={<MetadataTool />} />
               </Routes>
             </Suspense>
           </main>

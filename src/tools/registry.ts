@@ -136,7 +136,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'Edit',
     icon: Tags,
     acceptsPdf: true,
-    ready: false,
+    ready: true,
   },
   {
     id: 'compress',
