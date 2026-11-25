@@ -4,6 +4,7 @@ import { FileDropzone } from '../components/pdf/FileDropzone'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { ResultCard } from '../components/ui/ResultCard'
 import { compressPdf, type CompressPreset } from '../lib/pdf/compress'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { formatBytes, stripExtension } from '../utils/format'
 
 const PRESETS: { id: CompressPreset; title: string; detail: string }[] = [
@@ -44,6 +45,8 @@ export default function CompressTool() {
     setResult(null)
     setError(null)
   }
+
+  useTransferredFile(handleFile)
 
   const handleCompress = async () => {
     if (!file) return

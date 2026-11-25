@@ -9,6 +9,7 @@ import {
   writePdfMetadata,
   type PdfMetadataValues,
 } from '../lib/pdf/metadata'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 const EMPTY_META: PdfMetadataValues = {
@@ -40,6 +41,8 @@ export default function MetadataTool() {
       setError(err instanceof Error ? err.message : 'Failed to read metadata.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleSave = async () => {
     if (!file) return

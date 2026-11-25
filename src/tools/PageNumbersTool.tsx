@@ -13,6 +13,7 @@ import {
   type NumberPosition,
 } from '../lib/pdf/pageNumbers'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 const POSITIONS: { id: NumberPosition; label: string }[] = [
@@ -56,6 +57,8 @@ export default function PageNumbersTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleApply = async () => {
     if (!file) return

@@ -8,6 +8,7 @@ import { Select } from '../components/ui/Select'
 import { Slider } from '../components/ui/Slider'
 import { cropPdfPages } from '../lib/pdf/crop'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 export default function CropTool() {
@@ -44,6 +45,8 @@ export default function CropTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleCrop = async () => {
     if (!file) return

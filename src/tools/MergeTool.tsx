@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { ResultCard } from '../components/ui/ResultCard'
 import { mergePdfs } from '../lib/pdf/merge'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { formatBytes } from '../utils/format'
 
 interface FileItem {
@@ -30,6 +31,8 @@ export default function MergeTool() {
     }))
     setItems((prev) => [...prev, ...next])
   }
+
+  useTransferredFile(addFiles)
 
   const moveItem = (index: number, delta: -1 | 1) => {
     const target = index + delta

@@ -9,6 +9,7 @@ import { Select } from '../components/ui/Select'
 import { Slider } from '../components/ui/Slider'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
 import { exportPdfToImages, type ImageExportFormat } from '../lib/pdf/pdfToImages'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 
 export default function PdfToImagesTool() {
   const [file, setFile] = useState<File | null>(null)
@@ -41,6 +42,8 @@ export default function PdfToImagesTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleExport = async () => {
     if (!file || !pdfDoc) return

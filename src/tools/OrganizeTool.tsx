@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button'
 import { ResultCard } from '../components/ui/ResultCard'
 import { applyOrganizePages } from '../lib/pdf/organize'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 function createInitialPages(numPages: number): PageCardItem[] {
@@ -46,6 +47,8 @@ export default function OrganizeTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const moveItem = (index: number, delta: -1 | 1) => {
     const target = index + delta

@@ -8,6 +8,7 @@ import { ResultCard } from '../components/ui/ResultCard'
 import { Select } from '../components/ui/Select'
 import { Slider } from '../components/ui/Slider'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import {
   applyWatermark,
   type WatermarkKind,
@@ -51,6 +52,8 @@ export default function WatermarkTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleApply = async () => {
     if (!file) return

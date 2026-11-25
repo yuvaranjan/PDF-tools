@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
+import { FileTransferProvider } from './context/FileTransferContext'
 import { Header } from './components/layout/Header'
 import Home from './pages/Home'
 
@@ -28,30 +29,32 @@ function RouteFallback() {
 export default function App() {
   return (
     <ThemeProvider>
-      <HashRouter>
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/merge" element={<MergeTool />} />
-                <Route path="/split" element={<SplitTool />} />
-                <Route path="/organize" element={<OrganizeTool />} />
-                <Route path="/images-to-pdf" element={<ImagesToPdfTool />} />
-                <Route path="/pdf-to-images" element={<PdfToImagesTool />} />
-                <Route path="/extract-text" element={<ExtractTextTool />} />
-                <Route path="/compress" element={<CompressTool />} />
-                <Route path="/page-numbers" element={<PageNumbersTool />} />
-                <Route path="/watermark" element={<WatermarkTool />} />
-                <Route path="/sign" element={<SignTool />} />
-                <Route path="/crop" element={<CropTool />} />
-                <Route path="/metadata" element={<MetadataTool />} />
-              </Routes>
-            </Suspense>
-          </main>
-        </div>
-      </HashRouter>
+      <FileTransferProvider>
+        <HashRouter>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/merge" element={<MergeTool />} />
+                  <Route path="/split" element={<SplitTool />} />
+                  <Route path="/organize" element={<OrganizeTool />} />
+                  <Route path="/images-to-pdf" element={<ImagesToPdfTool />} />
+                  <Route path="/pdf-to-images" element={<PdfToImagesTool />} />
+                  <Route path="/extract-text" element={<ExtractTextTool />} />
+                  <Route path="/compress" element={<CompressTool />} />
+                  <Route path="/page-numbers" element={<PageNumbersTool />} />
+                  <Route path="/watermark" element={<WatermarkTool />} />
+                  <Route path="/sign" element={<SignTool />} />
+                  <Route path="/crop" element={<CropTool />} />
+                  <Route path="/metadata" element={<MetadataTool />} />
+                </Routes>
+              </Suspense>
+            </main>
+          </div>
+        </HashRouter>
+      </FileTransferProvider>
     </ThemeProvider>
   )
 }

@@ -9,6 +9,7 @@ import { ResultCard } from '../components/ui/ResultCard'
 import { Slider } from '../components/ui/Slider'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
 import { signPdf } from '../lib/pdf/sign'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 type SigMode = 'draw' | 'type' | 'upload'
@@ -71,6 +72,8 @@ export default function SignTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   useEffect(() => {
     if (sigMode !== 'draw' || !padRef.current) return

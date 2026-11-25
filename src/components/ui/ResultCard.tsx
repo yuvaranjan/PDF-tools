@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { CheckCircle2, Download, RotateCcw } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ArrowRight, CheckCircle2, Download, RotateCcw } from 'lucide-react'
+import { useFileTransfer } from '../../context/FileTransferContext'
+import { TOOLS } from '../../tools/registry'
+import { downloadBlob, formatBytes, sanitizeFilename } from '../../utils/format'
 import { Button } from './Button'
 import { Input } from './Input'
-import { downloadBlob, formatBytes } from '../../utils/format'
 
 interface ResultCardProps {
   blob: Blob
@@ -20,6 +23,27 @@ export function ResultCard({
   note,
 }: ResultCardProps) {
   const [filename, setFilename] = useState(defaultFilename)
+  const [targetPath, setTargetPath] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { sendFile } = useFileTransfer()
+
+  const isPdfOutput =
+    blob.type === 'application/pdf' ||
+    defaultFilename.toLowerCase().endsWith('.pdf')
+
+  const chainTargets = TOOLS.filter(
+    (t) => t.ready && t.acceptsPdf && t.path !== location.pathname,
+  )
+
+  const handleSendTo = (path: string) => {
+    if (!path) return
+    const nextFile = new File([blob], sanitizeFilename(filename, 'output.pdf'), {
+      type: 'application/pdf',
+    })
+    sendFile(nextFile)
+    navigate(path)
+  }
 
   return (
     <div className="rounded-lg border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
@@ -65,6 +89,35 @@ export function ResultCard({
               <span>Start over</span>
             </Button>
           </div>
+
+          {isPdfOutput && chainTargets.length > 0 && (
+            <div className="border-t border-zinc-200 pt-3 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Send output to another tool"
+                  value={targetPath}
+                  onChange={(e) => setTargetPath(e.target.value)}
+                  className="min-h-[38px] flex-1 rounded-md border border-zinc-300 bg-white px-2.5 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                >
+                  <option value="">Send to another tool...</option>
+                  {chainTargets.map((t) => (
+                    <option key={t.id} value={t.path}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={!targetPath}
+                  onClick={() => handleSendTo(targetPath)}
+                >
+                  <span>Open</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

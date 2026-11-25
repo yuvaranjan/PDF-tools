@@ -8,6 +8,7 @@ import { ProgressBar } from '../components/ui/ProgressBar'
 import { ResultCard } from '../components/ui/ResultCard'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
 import { extractPages, parsePageRanges, splitEveryN } from '../lib/pdf/split'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { stripExtension } from '../utils/format'
 
 type SplitMode = 'select' | 'range' | 'every'
@@ -46,6 +47,8 @@ export default function SplitTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const togglePage = (pageNum: number) => {
     setSelected((prev) => {

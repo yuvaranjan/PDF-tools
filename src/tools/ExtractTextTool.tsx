@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { extractPdfText } from '../lib/pdf/extractText'
 import { loadPdfDocument } from '../lib/pdf/pdfjs'
+import { useTransferredFile } from '../hooks/useTransferredFile'
 import { downloadBlob, stripExtension } from '../utils/format'
 
 export default function ExtractTextTool() {
@@ -55,6 +56,8 @@ export default function ExtractTextTool() {
       setError(err instanceof Error ? err.message : 'Failed to load PDF.')
     }
   }
+
+  useTransferredFile(handleFile)
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(text)
