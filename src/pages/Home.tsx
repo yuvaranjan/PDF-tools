@@ -1,21 +1,75 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Search, X } from 'lucide-react'
 import { TOOL_CATEGORIES, TOOLS } from '../tools/registry'
 
 export default function Home() {
-  const readyTools = TOOLS.filter((t) => t.ready)
+  const [query, setQuery] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault()
+        inputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  const normalized = query.trim().toLowerCase()
+  const readyTools = TOOLS.filter((t) => {
+    if (!t.ready) return false
+    if (!normalized) return true
+    return (
+      t.name.toLowerCase().includes(normalized) ||
+      t.description.toLowerCase().includes(normalized) ||
+      t.category.toLowerCase().includes(normalized)
+    )
+  })
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight">PDF Tools</h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Runs locally in your browser. Files never leave your device.
-        </p>
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight">PDF Tools</h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Runs locally in your browser. Files never leave your device.
+          </p>
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter tools... (/)"
+            aria-label="Filter tools"
+            className="h-10 w-full rounded-md border border-zinc-300 bg-white pl-9 pr-8 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear filter"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
       {readyTools.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-          Tools are being added.
+          No tools match "{query}".
         </div>
       ) : (
         <div className="space-y-8">
