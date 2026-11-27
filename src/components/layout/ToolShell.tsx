@@ -74,7 +74,7 @@ export function ToolShell({
       </div>
 
       {hasFile && (options || onAction) && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200 bg-white/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
           <div className="mx-auto flex max-w-6xl items-center gap-2">
             {options && (
               <Button
@@ -106,7 +106,7 @@ export function ToolShell({
             className="absolute inset-0 bg-black/40"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-xl border-t border-zinc-200 bg-white p-4 pb-6 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-xl border-t border-zinc-200 bg-white p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] dark:border-zinc-800 dark:bg-zinc-900">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold">Options</h2>
               <button
